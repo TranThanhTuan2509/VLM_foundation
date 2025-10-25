@@ -1,0 +1,11 @@
+# @package agent.task_to_encoder_cluster
+
+# Groups tasks involving the actions have the same characteristics
+mt10:
+  cluster:
+    action_touch: ["touch"]
+    action_pick: ["pick"]
+    action_move: ["move"]
+    action_put: ["put"]
+    object_generic: ["object"]
+    object_goal: ["goal"]

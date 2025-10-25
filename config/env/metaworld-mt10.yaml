@@ -1,0 +1,21 @@
+# @package _group_
+name: metaworld-mt10
+num_envs: 4
+use_onehot: False # whether add one-hot encoding to the observation
+use_kuka_env: False # whether train on KUKA or Sawyer (default False using Sawyer)
+benchmark:
+  _target_: metaworld.MT10
+kuka_benchmark:
+  _target_: metaworld.MT10_KUKA
+builder:
+  make_kwargs:
+    should_perform_reward_normalization: True
+dummy:
+  _target_: metaworld.MT1
+  env_name: pick-place-v1
+description:
+  touch-v1: Touch a goal position. Randomize the goal positions.
+  pick-v1: Pick the object up. Randomize the object positions.
+  move-v1: Move the object to a goal position. Randomize the object and goal positions.
+  put-v1: Put the object onto the a goal position. Randomize the object and goal positions.
+ordered_task_list: # will be auto-populated.
